@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diagnóstico de prevención de riesgos en 2 minutos</title>
+<meta name="claude:search" content="Cuestionario de 10 preguntas de sí o no para empresas y obras pequeñas de Chile que revisa si cumplen lo básico en prevención de riesgos laborales. Entrega un resultado tipo semáforo, la lista de lo que falta y un botón para pedir cotización por WhatsApp. Parecido a un test de autoevaluación o checklist de cumplimiento.">
+<style>
+:root{--bg:#e9edf0;--card:#fff;--ink:#10212f;--mut:#506272;--line:#c3cfd8;--yel:#ffc20e;--onyel:#1a1400;--grn:#146c3a;--ongrn:#fff;--bad:#a3241a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a24;--card:#172634;--ink:#eaf1f6;--mut:#9fb2c1;--line:#2b4052;--grn:#35b26b;--ongrn:#04150b;--bad:#ff9a90}}
+:root[data-theme="dark"]{--bg:#0f1a24;--card:#172634;--ink:#eaf1f6;--mut:#9fb2c1;--line:#2b4052;--grn:#35b26b;--ongrn:#04150b;--bad:#ff9a90}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+.bar{height:10px;margin:0 -16px 20px;background:repeating-linear-gradient(-45deg,var(--yel) 0 14px,#1a1a1a 14px 28px)}
+h1{font-size:28px;line-height:1.15;margin:0 0 8px;font-weight:800;letter-spacing:-.3px}
+h2{font-size:20px;margin:20px 0 8px}
+.lead,.mut{color:var(--mut);margin:0 0 16px}
+.q{border:0;border-left:5px solid var(--line);background:var(--card);border-radius:8px;margin:0 0 12px;padding:12px 14px}
+.q legend{float:left;width:100%;padding:0;font-weight:600;margin-bottom:10px}
+.yn{clear:both;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button,.btn{font-family:inherit;font-size:17px;font-weight:700;line-height:1.25;min-height:50px;border-radius:8px;cursor:pointer}
+.yn button{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.yn button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;border:0;text-decoration:none;text-align:center;padding:12px 16px}
+.y{background:var(--yel);color:var(--onyel)}
+.g{background:var(--grn);color:var(--ongrn);margin-top:16px}
+.o{background:transparent;color:var(--ink);border:2px solid var(--line);margin-top:10px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.res{margin-top:20px;background:var(--card);border-radius:12px;padding:16px;border:1px solid var(--line)}
+.res[hidden]{display:none}
+.top{display:flex;gap:16px;align-items:center}
+.sem{display:flex;flex-direction:column;gap:7px;background:#10212f;padding:10px;border-radius:14px;flex:none}
+.l{display:block;width:30px;height:30px;border-radius:50%;opacity:.22}
+.l.on{opacity:1;box-shadow:0 0 14px currentColor}
+.l.r{background:#e0392b;color:#e0392b}.l.y{background:#ffc20e;color:#ffc20e}.l.gr{background:#2fb36a;color:#2fb36a}
+.sc{font-size:44px;line-height:1;font-weight:800}
+.sc small{font-size:18px;font-weight:600;color:var(--mut)}
+.lv{font-size:20px;font-weight:800;margin:4px 0 0}
+ul{list-style:none;margin:0;padding:0}
+li{padding:10px 0;border-top:1px solid var(--line)}
+li b{display:block}li span{color:var(--mut);font-size:15px}
+.emp{display:block;font-weight:600;margin:0 0 12px}.emp input{display:block;width:100%;min-height:50px;margin-top:6px;padding:0 12px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px}
+.pay{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;background:var(--bg);border-radius:8px;padding:12px;margin:8px 0}.pay span{color:var(--mut)}.pay b{word-break:break-word}
+.note{font-size:14px;color:var(--mut);margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="bar"></div>
+<h1>¿Su empresa cumple lo básico en prevención de riesgos?</h1>
+<p class="lead">Responda 10 preguntas con sí o no. Al final verá su resultado y qué le falta ordenar.</p>
+<div id="qs"></div>
+<p id="prog" class="mut" aria-live="polite">Respondidas: 0 de 10</p>
+<label class="emp">Nombre de su empresa (opcional)<input id="emp" type="text" autocomplete="organization" maxlength="60"></label>
+<button id="go" class="btn y" type="button">Ver mi resultado</button>
+<section id="res" class="res" hidden aria-live="polite"></section>
+<p class="note">Autoevaluación referencial: no reemplaza una asesoría ni constituye asesoría legal. Miguel Ángel Cabezas Figueroa, asesor en prevención de riesgos. WhatsApp +56 9 3300 3700.</p>
+</div>
+<script>
+(function(){
+var Q=[
+['¿Tiene una matriz de peligros y riesgos (IPER) hecha para las tareas de su empresa u obra?','Matriz de riesgos (IPER)','Se arma por tarea, con medidas de control y responsables.'],
+['¿Informa por escrito a cada trabajador los riesgos de su cargo al ingresar (ODI), con su firma?','Informar los riesgos al ingreso (ODI)','Un registro firmado por cada trabajador nuevo.'],
+['¿Tiene Reglamento Interno de Orden, Higiene y Seguridad y lo entregó a cada trabajador?','Reglamento interno (RIOHS)','Se exige desde 10 trabajadores; se entrega con constancia.'],
+['¿Registra cada entrega de EPP con fecha y firma del trabajador?','Registro de entrega de EPP','Una constancia por trabajador y por entrega.'],
+['¿Hace charlas de seguridad periódicas y deja registro de quién asistió?','Charlas con registro de asistencia','Charla corta con tema, fecha y firmas.'],
+['¿Está adherido a una mutual o al ISL, y su equipo sabe qué hacer si ocurre un accidente?','Protocolo de accidentes','Un procedimiento simple que todos conozcan.'],
+['¿Tiene plan de emergencia, extintores vigentes y hace simulacros?','Plan de emergencia y extintores','Plano de evacuación, revisión de extintores y simulacro.'],
+['¿Usa permisos o checklists firmados para trabajos de alto riesgo (altura, soldadura, espacios cerrados)?','Permisos para trabajos de alto riesgo','Checklist firmado antes de cada trabajo crítico.'],
+['¿Lleva control de los cursos de cada trabajador y de cuándo vencen?','Control de cursos y vigencias','Planilla con fechas de vencimiento y avisos.'],
+['¿Investiga los accidentes y casi accidentes y guarda el registro?','Investigación de accidentes','Informe breve con causas y acciones correctivas.']
+];
+var A=[],$=function(s){return document.querySelector(s)},N=Q.length;
+$('#qs').innerHTML=Q.map(function(q,i){return '<fieldset class="q"><legend>'+q[0]+'</legend><div class="yn"><button type="button" data-i="'+i+'" data-v="1" aria-pressed="false">✓ Sí</button><button type="button" data-i="'+i+'" data-v="0" aria-pressed="false">✕ No</button></div></fieldset>';}).join('');
+function done(){return A.filter(function(v){return v===0||v===1}).length}
+function prog(){$('#prog').textContent='Respondidas: '+done()+' de '+N}
+$('#qs').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var i=+b.dataset.i;A[i]=+b.dataset.v;
+  [].forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',String(x===b))});
+  prog();
+});
+$('#go').addEventListener('click',function(){
+  if(done()<N){
+    var f=0;for(;f<N;f++){if(A[f]!==0&&A[f]!==1)break;}
+    $('#prog').textContent='Faltan '+(N-done())+' preguntas por responder.';
+    document.querySelectorAll('.q')[f].scrollIntoView({block:'center'});return;
+  }
+  var s=A.reduce(function(a,v){return a+v},0);
+  var gaps=Q.filter(function(q,i){return A[i]===0});
+  var lv=s>=8?['gr','Buen nivel','Tiene lo principal. Revise los puntos pendientes y mantenga los registros al día.']:s>=5?['y','Nivel medio','Hay una base, pero faltan documentos que suelen pedir en una fiscalización o después de un accidente.']:['r','Muchas brechas','Conviene ordenar estos puntos pronto, empezando por la lista de abajo.'];
+  var emp=$('#emp').value.trim().replace(/\s+/g,' ');
+  var msg='Hola Miguel Ángel, mi diagnóstico dio '+s+'/'+N+'. Quiero el informe detallado y las plantillas. Adjunto mi comprobante de transferencia por $25.000.\n\nEmpresa: '+(emp||'sin nombre')+'\nLe falta: '+(gaps.length?gaps.map(function(g){return g[1]}).join(', '):'nada')+'\nCódigo del diagnóstico: '+A.join('');
+  if(!gaps.length)msg='Hola Miguel Ángel, mi diagnóstico dio '+s+'/'+N+'. Me interesa que revise los documentos de mi empresa en terreno.\n\nEmpresa: '+(emp||'sin nombre')+'\nCódigo del diagnóstico: '+A.join('');
+  var lamps=['r','y','gr'].map(function(c){return '<i class="l '+c+(c===lv[0]?' on':'')+'"></i>'}).join('');
+  var pay=!gaps.length?'':'<h2>Informe detallado y plantillas</h2><p>Incluye el plan de acción para cada punto que le falta y las plantillas para ordenarlos. Valor: <b>$25.000</b>.</p><div class="pay"><span>Banco</span><b>BancoEstado</b><span>Tipo de cuenta</span><b>Cuenta RUT</b><span>N° de cuenta</span><b>12498718</b><span>RUT</span><b>12.498.718-0</b><span>Nombre</span><b>Miguel Ángel Cabezas Figueroa</b></div><button class="btn o" type="button" id="cp">Copiar datos de transferencia</button><p class="mut" style="margin-top:12px">Después de transferir, toque el botón verde y adjunte el comprobante en WhatsApp. Le envío el informe al confirmar el pago.</p>';
+  $('#res').innerHTML='<div class="top"><div class="sem" aria-hidden="true">'+lamps+'</div><div><div class="sc">'+s+' <small>de '+N+'</small></div><p class="lv">'+lv[1]+'</p></div></div><p>'+lv[2]+'</p>'+
+    (gaps.length?'<h2>Lo que le falta</h2><ul>'+gaps.map(function(g){return '<li><b>'+g[1]+'</b><span>'+g[2]+'</span></li>'}).join('')+'</ul>':'')+
+    pay+'<a class="btn g" target="_blank" rel="noopener" href="https://wa.me/56933003700?text='+encodeURIComponent(msg)+'">'+(gaps.length?'💬 Ya transferí: enviar comprobante por WhatsApp':'💬 Pedir revisión en terreno por WhatsApp')+'</a><button class="btn o" type="button" id="again">Responder de nuevo</button>';
+  $('#res').hidden=false;$('#res').scrollIntoView({block:'start'});
+  if($('#cp'))$('#cp').addEventListener('click',function(){var t='BancoEstado, Cuenta RUT\nN° de cuenta: 12498718\nRUT: 12.498.718-0\nMiguel Ángel Cabezas Figueroa\nMonto: $25.000',b=$('#cp');
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Datos copiados'},function(){b.textContent='No se pudo copiar: use los datos de arriba'});});
+  $('#again').addEventListener('click',function(){
+    A=[];[].forEach.call(document.querySelectorAll('.yn button'),function(x){x.setAttribute('aria-pressed','false')});
+    $('#res').hidden=true;prog();window.scrollTo(0,0);
+  });
+});
+})();
+</script>
+</body>
+</html>
