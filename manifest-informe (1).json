@@ -1,0 +1,27 @@
+{
+ "id": "./informe.html",
+ "name": "Generador de informes",
+ "short_name": "Informes",
+ "description": "Arma el informe en PDF del diagnóstico de cada cliente.",
+ "lang": "es-CL",
+ "start_url": "./informe.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0f1a24",
+ "theme_color": "#10212f",
+ "icons": [
+  {
+   "src": "icon-inf-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "icon-inf-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
